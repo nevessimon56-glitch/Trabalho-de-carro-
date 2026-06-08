@@ -142,7 +142,7 @@ def render_training_chart(artifacts, selected_year: int) -> None:
         legend_title_text="Legenda",
         margin=dict(l=20, r=20, t=70, b=20),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def render_residual_chart(artifacts) -> None:
@@ -164,7 +164,7 @@ def render_residual_chart(artifacts) -> None:
     )
     fig.add_hline(y=0, line_dash="dash", line_color="#64748b")
     fig.update_layout(height=420, margin=dict(l=20, r=20, t=70, b=20))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 st.markdown(
@@ -266,7 +266,7 @@ with tab_prediction:
                 "faixa_max": "Faixa máxima",
             }
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -289,7 +289,7 @@ with tab_performance:
 
 with tab_data:
     st.markdown("#### Base usada no treinamento")
-    st.dataframe(artifacts.data, use_container_width=True, hide_index=True)
+    st.dataframe(artifacts.data, width="stretch", hide_index=True)
 
     csv = artifacts.data.to_csv(index=False).encode("utf-8")
     st.download_button(
