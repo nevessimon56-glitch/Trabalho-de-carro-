@@ -152,6 +152,39 @@ py -m pip install -r requirements.txt
 py -m streamlit run app.py
 ```
 
+Se o seu computador usa `python3` em vez de `py`, use o mesmo comando com
+`python3`:
+
+```powershell
+python3 -m pip install -r requirements.txt
+python3 -m streamlit run app.py
+```
+
+### Erro: `No module named 'sklearn'` ou `No module named 'plotly'`
+
+Esse erro significa que o projeto foi baixado, mas as bibliotecas ainda nao
+foram instaladas nesse Python. Instale tudo com:
+
+```powershell
+python3 -m pip install -r requirements.txt
+```
+
+Ou, se estiver usando o comando `py`:
+
+```powershell
+py -m pip install -r requirements.txt
+```
+
+Depois teste novamente:
+
+```powershell
+python3 -m unittest
+python3 -m streamlit run app.py
+```
+
+Importante: `py_compile` apenas verifica se os arquivos existem e se a sintaxe
+esta correta. Ele pode passar mesmo quando ainda faltam bibliotecas instaladas.
+
 ## Como usar um CSV proprio
 
 Na barra lateral, escolha **CSV proprio** e envie um arquivo com pelo menos 8
