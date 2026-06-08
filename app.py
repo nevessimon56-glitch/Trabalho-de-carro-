@@ -75,6 +75,17 @@ st.markdown(
         color: #475467;
         font-size: 0.92rem;
     }
+    .simple-guide {
+        border-left: 6px solid #2563eb;
+        background: #eff6ff;
+        color: #172554;
+        padding: 1rem 1.2rem;
+        border-radius: 0.9rem;
+        margin: 1rem 0 1.25rem 0;
+    }
+    .simple-guide ol {
+        margin-bottom: 0;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -193,6 +204,30 @@ def render_residual_chart(artifacts) -> None:
     st.plotly_chart(fig, width="stretch")
 
 
+def render_beginner_guide(selected_vehicle: dict[str, object], prediction: float) -> None:
+    st.markdown(
+        f"""
+        <div class="simple-guide">
+            <strong>Explicacao rapida para entender o app:</strong>
+            <ol>
+                <li>Voce escolhe as informacoes do carro na barra lateral.</li>
+                <li>O modelo compara esse carro com varios exemplos da base de dados.</li>
+                <li>Ele aprende o que costuma aumentar ou diminuir o preco.</li>
+                <li>Depois ele calcula uma estimativa para o carro escolhido.</li>
+            </ol>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.write(
+        "No exemplo atual, voce escolheu um "
+        f"**{selected_vehicle[BRAND_COLUMN]} {selected_vehicle[MODEL_COLUMN]}**, "
+        f"ano **{selected_vehicle[YEAR_COLUMN]}**, com "
+        f"**{selected_vehicle[MILEAGE_COLUMN]:,} km**. "
+        f"O preco estimado ficou em **{format_brl(prediction)}**."
+    )
+
+
 st.markdown(
     """
     <div class="hero">
@@ -288,6 +323,8 @@ prediction, lower_bound, upper_bound = prediction_interval(artifacts, selected_v
 
 render_metric_cards(artifacts)
 
+render_beginner_guide(selected_vehicle, prediction)
+
 st.markdown("### Resultado da previsao")
 result_col, range_col, year_col, km_col = st.columns([1.2, 1.25, 0.9, 0.9])
 result_col.metric(
@@ -309,9 +346,51 @@ st.info(
     "realista que usar apenas o ano, mas ainda e uma demonstracao educacional."
 )
 
-tab_prediction, tab_performance, tab_data, tab_explain = st.tabs(
-    ["Previsao", "Desempenho", "Dados", "Como funciona"]
+tab_simple, tab_prediction, tab_performance, tab_data, tab_explain = st.tabs(
+    ["Guia simples", "Previsao", "Desempenho", "Dados", "Como funciona"]
 )
+
+with tab_simple:
+    st.markdown(
+        """
+        ### Pense nele como uma calculadora inteligente
+
+        A aplicacao nao "adivinha" o preco. Ela aprende com exemplos.
+
+        Imagine que a base de dados tem muitos carros. O modelo observa esses
+        carros e percebe padroes:
+
+        - carro mais novo normalmente vale mais;
+        - carro com muita quilometragem normalmente vale menos;
+        - estado "Excelente" ajuda no preco;
+        - manutencao "Completo" ajuda no preco;
+        - algumas marcas e modelos costumam ser mais valorizados.
+
+        Entao, quando voce preenche os campos, ele faz uma conta parecida com:
+
+        ```text
+        preco final = preco base
+                    + ajuste do ano
+                    - desconto da quilometragem
+                    + ajuste da marca e modelo
+                    + ajuste do estado
+                    + ajuste do motor
+                    + ajuste da cidade
+                    + ajuste da manutencao
+        ```
+
+        ### O que voce deve olhar primeiro?
+
+        1. **Preco estimado**: o valor principal da previsao.
+        2. **Faixa esperada**: um intervalo provavel, porque nenhum modelo acerta sempre.
+        3. **Efeito por ano**: quanto um ano mais novo costuma mudar o preco.
+        4. **Efeito por 10 mil km**: quanto a quilometragem costuma pesar.
+
+        Se quiser apenas usar o app, mexa nos campos da barra lateral e observe
+        o preco mudar. Se quiser estudar Machine Learning, abra as abas
+        "Desempenho" e "Como funciona".
+        """
+    )
 
 with tab_prediction:
     render_training_chart(artifacts, selected_vehicle)

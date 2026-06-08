@@ -30,6 +30,45 @@ veiculo.
 
 ## Como ele funciona
 
+### Explicacao em 1 minuto
+
+Pense no app como uma **calculadora inteligente de preco de carro**.
+
+Voce informa as caracteristicas do carro:
+
+- ano;
+- marca;
+- modelo;
+- quilometragem;
+- estado;
+- motor;
+- cidade;
+- historico de manutencao.
+
+Depois, o app compara esse perfil com varios carros da base de dados e aprende
+padroes simples:
+
+- se o carro e mais novo, o preco tende a subir;
+- se tem muita quilometragem, o preco tende a cair;
+- se esta em excelente estado, o preco tende a subir;
+- se tem manutencao comprovada, o preco tende a subir;
+- marca e modelo tambem influenciam.
+
+No final, ele mostra uma estimativa:
+
+```text
+Este carro provavelmente custa perto de R$ X.
+```
+
+Tambem mostra uma faixa, porque o modelo nao consegue acertar exatamente todos
+os casos:
+
+```text
+Faixa esperada: de R$ Y ate R$ Z.
+```
+
+### Explicacao um pouco mais tecnica
+
 Cada linha da base representa um carro usado. O modelo aprende relacoes como:
 
 - carros mais novos tendem a custar mais;
