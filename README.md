@@ -45,6 +45,41 @@ preço de um carro usado a partir do **ano de fabricação**.
    http://localhost:8501
    ```
 
+### Rodando no Windows PowerShell
+
+Antes de executar os comandos, entre na pasta do projeto. Se você rodar em
+`C:\Users\Aluno`, o Python não encontrará `app.py`.
+
+```powershell
+cd C:\Users\Aluno\Trabalho-de-carro-
+```
+
+Confira se os arquivos estão na pasta:
+
+```powershell
+dir
+```
+
+Você deve ver arquivos como `app.py`, `car_price_model.py`,
+`requirements.txt` e a pasta `tests`.
+
+Se você clonou o repositório antes da aplicação ser adicionada, baixe a branch
+com o projeto:
+
+```powershell
+git fetch origin cursor/streamlit-car-price-9312
+git checkout cursor/streamlit-car-price-9312
+```
+
+Depois rode:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
+```
+
 ## Como usar um CSV próprio
 
 Na barra lateral, escolha **CSV próprio** e envie um arquivo com pelo menos 8
@@ -76,6 +111,16 @@ ano,preco
 ```bash
 python -m unittest
 ```
+
+No Windows PowerShell, estando dentro da pasta do projeto:
+
+```powershell
+py -m unittest
+py -m py_compile app.py car_price_model.py tests/test_car_price_model.py
+```
+
+Se aparecer `No such file or directory: 'app.py'`, você está fora da pasta do
+projeto ou ainda não baixou a branch correta.
 
 ## Estrutura do projeto
 
